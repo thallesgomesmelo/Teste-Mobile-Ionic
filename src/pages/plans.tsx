@@ -11,12 +11,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { planDetails, planPrices, periodicityLabels } from "../lib/stripe";
 import { useToast } from "../hooks/use-toast";
 
-import planEcoImage from "@assets/image_1758053087579.png";
-import planVozImage from "@assets/image_1758053103933.png";
-import planGritoImage from "@assets/image_1758053124494.png";
-import planPlatinumImage from "@assets/image_1758053146019.png";
-import planDiamanteImage from "@assets/image_1758053162624.png";
-
 export default function Plans() {
   const [, setLocation] = useLocation();
   const [selectedPlan, setSelectedPlan] = useState<string>("");
@@ -227,23 +221,6 @@ export default function Plans() {
         return 'bg-gray-800 hover:bg-gray-900 text-white';
       default:
         return 'bg-green-500 hover:bg-green-600 text-white';
-    }
-  };
-
-  const getPlanImageSrc = (planId: string) => {
-    switch (planId) {
-      case 'eco':
-        return planEcoImage;
-      case 'voz':
-        return planVozImage;
-      case 'grito':
-        return planGritoImage;
-      case 'platinum':
-        return planPlatinumImage;
-      case 'diamante':
-        return planDiamanteImage;
-      default:
-        return planEcoImage;
     }
   };
 

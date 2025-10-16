@@ -84,7 +84,7 @@ function getDefaultRouteForRole(userPapel: string): string {
     case 'super_admin':
       return '/administrador';
     case 'leo':
-      return '/tdoador'; // 🔧 LEO VAI PARA ÁREA DOADOR POR PADRÃO
+      return '/tdoador';
     case 'desenvolvedor':
       return '/dev';
     case 'admin':
