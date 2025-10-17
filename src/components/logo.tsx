@@ -1,5 +1,4 @@
 import { cn } from "../lib/utils";
-import clubeLogoImage from "@assets/CLUBE_DO GRITO_LOGO_Prancheta 1_1751996016284.png";
 
 interface LogoProps {
   size?: "sm" | "md" | "lg";
@@ -16,7 +15,7 @@ export default function Logo({ size = "md", className }: LogoProps) {
   return (
     <div className={cn("flex items-center justify-center", className)}>
       <img
-        src={clubeLogoImage}
+        src="public/icons/icon-192.png"
         alt="Clube do Grito"
         className={cn("object-contain", sizeClasses[size])}
       />

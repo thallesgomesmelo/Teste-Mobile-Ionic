@@ -9,6 +9,7 @@
     "ionic:sync": "ionic cap copy && ionic cap sync"
   },
   "dependencies": {
+    "@capacitor-community/stripe": "^7.2.1",
     "@capacitor/android": "7.4.3",
     "@capacitor/app": "^7.1.0",
     "@capacitor/core": "latest",

@@ -18,17 +18,24 @@ import { setupGlobalErrorHandling } from "./utils/errorHandler";
 import Plans from "./pages/plans";
 import AutoRedirect from "./components/AutoRedirect";
 import NotFound from "./pages/not-found";
+import DonationFlow from './pages/donation-flow';
+import { PageTransition } from './components/PageTransition';
 
 function Router() {
+  const [location] = useLocation();
+
   return (
     <IonRouterOutlet>
       <AnimatePresence mode="sync">
+        <PageTransition key={location}>
           <Switch>
             <Route path="/" component={Plans} />
             <Route path="/plans" component={Plans} />
+            <Route path="/donation-flow" component={DonationFlow} />
 
             <Route component={NotFound} />
           </Switch>
+        </PageTransition>
       </AnimatePresence>
     </IonRouterOutlet>
   );

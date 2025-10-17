@@ -113,7 +113,7 @@ export default function Plans() {
       setIsCustomValueModalOpen(false);
 
       // Redirecionar para o fluxo de doação
-      setLocation(`/donation-flow?plan=platinum&amount=${numericValue}&paymentMethod=${paymentMethod}`);
+      setLocation(`/donation-flow`);
     } catch (error) {
       toast({
         title: "Erro",
@@ -161,19 +161,6 @@ export default function Plans() {
       'anual': 'por ano'
     };
     return periodicityTexts[periodicity] || 'por mês';
-  };
-
-  const getPlanCardStyle = (planId: string) => {
-    switch (planId) {
-      case 'voz':
-        return 'border-green-500 bg-white';
-      case 'platinum':
-        return 'border-yellow-400 bg-yellow-50';
-      case 'diamante':
-        return 'border-gray-800 bg-gray-900 text-white';
-      default:
-        return 'border-gray-200 bg-white';
-    }
   };
 
   const getPlanBenefits = (planId: string): string[] => {
