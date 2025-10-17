@@ -14,7 +14,6 @@ import { useToast } from "../hooks/use-toast";
 export default function Plans() {
   const [, setLocation] = useLocation();
   const [selectedPlan, setSelectedPlan] = useState<string>("");
-  const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const [isPeriodicityModalOpen, setIsPeriodicityModalOpen] = useState(false);
   const [selectedPlanForPeriodicity, setSelectedPlanForPeriodicity] = useState<string>("");
   const [customValue, setCustomValue] = useState("");
@@ -51,10 +50,6 @@ export default function Plans() {
 
     // Redirect to donation flow with both parameters
     setLocation(`/donation-flow?plan=${planId}&periodicity=${periodicity}`);
-  };
-
-  const handlePremiumClick = () => {
-    setIsPremiumModalOpen(true);
   };
 
   const handleCustomValueClick = () => {
@@ -130,36 +125,6 @@ export default function Plans() {
     }
   };
 
-  const handleCustomValueSubmit = () => {
-    const value = parseFloat(customValue.replace(/[^\d.,]/g, '').replace(',', '.'));
-
-    if (isNaN(value) || value <= 0) {
-      toast({
-        title: "Valor inválido",
-        description: "Por favor, insira um valor válido maior que zero.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (value <= 29.90) {
-      toast({
-        title: "Que bom que quer contribuir!",
-        description: "Para valores até R$ 29,90, temos outros planos perfeitos para você.",
-        variant: "default",
-      });
-      return;
-    }
-
-    // Save custom amount to localStorage
-    localStorage.setItem("customAmount", value.toString());
-    localStorage.setItem("selectedPlan", "platinum");
-    setIsPremiumModalOpen(false);
-
-    // Redirect to new donation flow with custom amount directly
-    setLocation(`/donation-flow?plan=platinum&amount=${value}`);
-  };
-
   const formatCurrency = (value: string) => {
     const numbers = value.replace(/[^\d]/g, '');
     if (numbers === '') return '';
@@ -208,19 +173,6 @@ export default function Plans() {
         return 'border-gray-800 bg-gray-900 text-white';
       default:
         return 'border-gray-200 bg-white';
-    }
-  };
-
-  const getPlanButtonStyle = (planId: string) => {
-    switch (planId) {
-      case 'voz':
-        return 'bg-green-500 hover:bg-green-600 text-white';
-      case 'platinum':
-        return 'bg-yellow-400 hover:bg-yellow-500 text-black';
-      case 'diamante':
-        return 'bg-gray-800 hover:bg-gray-900 text-white';
-      default:
-        return 'bg-green-500 hover:bg-green-600 text-white';
     }
   };
 
@@ -274,8 +226,6 @@ export default function Plans() {
         ];
     }
   };
-
-
 
   return (
     <div className="min-h-screen bg-gray-50" style={{ backgroundColor: '#F5F5F5' }}>
@@ -648,8 +598,6 @@ export default function Plans() {
             </div>
           </div>
 
-
-
         </div>
       </div>
 
@@ -852,8 +800,6 @@ export default function Plans() {
           </div>
         </DialogContent>
       </Dialog>
-
-
     </div>
   );
 }
